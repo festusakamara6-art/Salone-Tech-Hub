@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin | SaloneTech Hub</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-require="admin"></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html">Salone<span>Tech</span> Hub</a>
+<button class="icon" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="nav" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="estimator.html">Get a quote</a><a href="team.html">Team</a><a href="contact.html">Contact</a><a class="admin-btn" href="admin.html" aria-current="page">Admin</a><button class="icon" id="themeBtn" aria-label="Toggle theme">🌓</button>
+</nav></div></header>
+<main>
+<section class="view" id="admin">
+<div id="dash">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem"><h1>Admin dashboard</h1><button class="btn" id="aOut" type="button">Log out</button></div>
+<div class="chips"><button class="chip on" data-tab="ov">Overview</button><button class="chip" data-tab="pj">Projects</button><button class="chip" data-tab="tm">Team members</button><button class="chip" data-tab="ib">Inbox<span class="badge" id="ibBadge" hidden></span></button><button class="chip" data-tab="ac">Accounts</button></div>
+<div id="tab-ov"><div class="grid" id="ovGrid"></div>
+<div id="detail" tabindex="-1" aria-live="polite"></div>
+<section id="analytics" tabindex="-1" aria-labelledby="anH">
+<h2 id="anH">Project analytics</h2>
+<div class="an-grid">
+<div class="card"><h3>Projects per year</h3><div class="tbl" id="byYear"></div></div>
+<div class="card"><h3>Projects by category</h3><div class="tbl" id="byCat"></div></div>
+</div>
+<div class="card"><h3>Recent projects</h3><div class="tbl" id="recent"></div><p><button class="btn back" id="recMore" type="button">Show more</button></p></div>
+</section>
+<p class="muted">Figures cover all projects in the list, including the sample ones until you delete them.</p></div>
+<div id="tab-pj" hidden>
+<div id="jForm"></div>
+<label for="jSearch">Find a project to edit</label><input id="jSearch" type="search" placeholder="Search by name, client, category or year">
+<p><button class="del" id="jClear" type="button">Delete all projects</button> <span class="muted" id="jNote"></span></p>
+<div class="grid" id="jList"></div>
+<p><button class="btn back" id="jMore" type="button" hidden>Show more projects</button></p></div>
+<div id="tab-tm" hidden>
+<div id="mForm"></div>
+<div class="grid" id="mList"></div></div>
+<div id="tab-ib" hidden>
+<h2>Inbox</h2>
+<p class="muted">Every message sent through the Contact form or the Get a quote form appears here the moment it is sent, with who it came from and who it was sent to.</p>
+<p class="muted" id="ibLive" role="status" aria-live="polite"></p>
+<div class="chips" id="ibFilters"><button class="chip on" data-if="all" type="button">All</button><button class="chip" data-if="unread" type="button">Unread</button><button class="chip" data-if="contact" type="button">Contact</button><button class="chip" data-if="quote" type="button">Quotes</button></div>
+<div class="ib-bar"><label for="ibSearch" class="sr" style="margin:0;position:absolute;left:-9999px">Search messages</label><input id="ibSearch" type="search" placeholder="Search by name, email, receiver or text"><button class="btn back" id="ibReadAll" type="button" style="margin:0">Mark all as read</button><button class="del" id="ibClear" type="button" style="margin:0">Delete all messages</button></div>
+<p class="muted" id="ibNote"></p>
+<div id="ibList"></div></div>
+<div id="tab-ac" hidden>
+<div class="card"><h3>Create an account</h3>
+<p class="muted">Create User, Team or Admin accounts. Team accounts can add and edit projects and team members. Admins can do everything.</p>
+<div class="frm"><div><label for="acName">Full name</label><input id="acName" autocomplete="off"></div>
+<div><label for="acEmail">Email</label><input id="acEmail" type="email" autocomplete="off"></div>
+<div><label for="acRole">Role</label><select id="acRole"><option value="user">User</option><option value="team" selected>Team</option><option value="admin">Admin</option></select></div>
+<div><label for="acPass">Password (6+ characters)</label><input id="acPass" type="text" autocomplete="off"></div></div>
+<div class="err" id="acErr" role="alert"></div>
+<button class="btn" id="acAdd" type="button">Create account</button></div>
+<div class="card"><h3>All accounts</h3><p class="muted" id="acNote" role="status"></p><div class="tbl" id="acList"></div></div></div>
+</div>
+</section>
+</main>
+<footer>© 2026 SaloneTech Hub · Limkokwing University DCOMP 204 Final Project</footer>
+<script src="script.js"></script>
+</body>
+</html>

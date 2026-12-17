@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SaloneTech Hub: digital skills and web services for Sierra Leone.">
+<title>Get a quote | SaloneTech Hub</title>
+<link rel="stylesheet" href="style.css">
+<script src="auth.js" data-guard></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="index.html">Salone<span>Tech</span> Hub</a>
+<button class="icon" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+<nav id="nav" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="estimator.html" class="active" aria-current="page">Get a quote</a><a href="team.html">Team</a><a href="contact.html">Contact</a><a class="admin-btn" href="admin.html">Admin</a><button class="icon" id="themeBtn" aria-label="Toggle theme">🌓</button>
+</nav></div></header>
+
+<main>
+<section class="view" id="estimator">
+<h1>Request a quote</h1>
+<p>Tell us what you need and a real member of our team will reply within one working day, by email or phone. No automatic prices: we talk to you first and quote fairly for your project.</p>
+<div class="card"><h3>1. Rough starting guide (optional)</h3>
+<p class="muted">This is only a ballpark so you can think about your budget. Your final quote comes from our team.</p>
+<label for="pg">Number of pages: <b id="pgv">5</b></label><input type="range" id="pg" min="1" max="15" value="5">
+<label for="type">Website type</label><select id="type"><option value="300">Portfolio</option><option value="500" selected>Business</option><option value="800">E-commerce</option></select>
+<label for="host">Websites to host (Le 5,330 each)</label><input type="number" id="host" min="0" step="1" value="0" inputmode="numeric">
+<label><input type="checkbox" id="seo" style="width:auto"> Include SEO basics</label>
+<p>Rough guide only:</p><div class="total" id="total">Le 0</div><p class="muted" id="breakdown"></p></div>
+<form id="quoteForm" novalidate class="card" style="max-width:600px">
+<h3>2. Tell us about you</h3>
+<label for="qn">Full name</label><input id="qn" autocomplete="name"><div class="err" id="eqn"></div>
+<label for="qe">Email</label><input id="qe" type="email" autocomplete="email"><div class="err" id="eqe"></div>
+<label for="qp">Phone / WhatsApp (optional)</label><input id="qp" type="tel" placeholder="+232 76 000000"><div class="err" id="eqp"></div>
+<label for="qm">What would you like us to build? Tell us in your own words</label><textarea id="qm" rows="5"></textarea><div class="err" id="eqm"></div>
+<button class="btn" type="submit" style="margin-top:.8rem">Send my request to the team</button>
+<div id="qdone"></div></form>
+</section>
+</main>
+<footer>© 2026 SaloneTech Hub · Limkokwing University DCOMP 204 Final Project</footer>
+<script src="script.js"></script>
+</body>
+</html>
